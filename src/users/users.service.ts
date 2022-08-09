@@ -1,12 +1,13 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CreateUserDto } from './create-user.dto';
-import { User } from './user.interface';
+import { User, UserDocument } from './entities/user.schema';
 
 @Injectable()
 export class UsersService {
     constructor(
-        @Inject('USER_MODEL') private userModel: Model<User>
+        @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
     ) {
     
     }
@@ -18,5 +19,11 @@ export class UsersService {
 
     async findAll(): Promise<User[]> {
         return this.userModel.find().exec();
+    }
+
+    async findByEmail(email: string): Promise<User> {
+        return this.userModel.findOne({
+            email
+        }).exec();
     }
 }

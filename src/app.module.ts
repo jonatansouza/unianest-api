@@ -1,18 +1,23 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { DatabaseModule } from './database.module';
-import { usersProviders } from './providers/users.providers';
 import { UsersController } from './users/users.controller';
-import { UsersService } from './users/users.service';
+import { AuthModule } from './auth/auth.module';
+import { AuthService } from './auth/auth.service';
+import { UsersModule } from './users/users.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { DATABASE_CONNECTION } from './database.credentials';
 
 @Module({
-  imports: [DatabaseModule],
+  imports: [ 
+    MongooseModule.forRoot(DATABASE_CONNECTION.URI, {
+      ...DATABASE_CONNECTION.parameters  
+    }),
+    AuthModule,
+    UsersModule],
   controllers: [AppController, UsersController],
   providers: [
-    AppService, 
-    UsersService,
-    ...usersProviders
+    AppService
   ],
 })
 export class AppModule {}
