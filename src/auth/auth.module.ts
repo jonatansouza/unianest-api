@@ -6,6 +6,9 @@ import { LocalStrategy } from './local.strategy';
 import { JwtModule } from '@nestjs/jwt';
 import { jwtConstants } from './constants';
 import { EncryptService } from './encrypt.service';
+import { JwtStrategy } from './jwt.strategy';
+import { APP_GUARD } from '@nestjs/core';
+import { RolesGuard } from './roles.guard';
 
 @Module({
   imports: [
@@ -16,7 +19,12 @@ import { EncryptService } from './encrypt.service';
       signOptions: { expiresIn: '999d' },
     }),
   ],
-  providers: [AuthService, LocalStrategy, EncryptService],
+  providers: [
+    AuthService,
+    LocalStrategy,
+    EncryptService,
+    JwtStrategy
+  ],
   exports: [AuthService, EncryptService],
 })
 export class AuthModule { }

@@ -1,19 +1,21 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
-import { EncryptService } from 'src/auth/encrypt.service';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { Roles } from 'src/auth/role.decorator';
+import { Role } from 'src/auth/role.enum';
+import { RolesGuard } from 'src/auth/roles.guard';
 import { CreateUserDto } from './create-user.dto';
 import { UsersService } from './users.service';
 
+@UseGuards(JwtAuthGuard)
 @Controller('users')
 export class UsersController {
     constructor(
-        private userService: UsersService,
-        private encryptService: EncryptService    
+        private userService: UsersService
     ) {
     }
 
     @Post()
     async create(@Body() createUserDto: CreateUserDto) {
-        createUserDto.password = await this.encryptService.hash(createUserDto.password);
         this.userService.create(createUserDto);
     }
 
