@@ -1,3 +1,3 @@
 export const jwtConstants = {
-    secret: '@UniAnest$2022',
+  secret: '@UniAnest$2022',
 };

@@ -7,8 +7,8 @@ import { UsersService } from './users/users.service';
 export class AppController {
   constructor(
     private authService: AuthService,
-    private userService: UsersService
-  ) { 
+    private userService: UsersService,
+  ) {
     this.userService.createAdmins();
   }
 

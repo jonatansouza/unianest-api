@@ -1,6 +1,6 @@
 export interface User extends Document {
-    name: string;
-    email: string;
-    password: string;
-    roles: string[];
+  name: string;
+  email: string;
+  password: string;
+  roles: string[];
 }
