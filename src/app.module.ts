@@ -11,6 +11,7 @@ import { DATABASE_CONNECTION } from './database.credentials';
   imports: [
     MongooseModule.forRoot(DATABASE_CONNECTION.URI, {
       ...DATABASE_CONNECTION.parameters,
+      autoIndex: true,
     }),
     AuthModule,
     UsersModule,

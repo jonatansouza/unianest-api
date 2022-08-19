@@ -7,6 +7,11 @@ import { JwtModule } from '@nestjs/jwt';
 import { jwtConstants } from './constants';
 import { EncryptService } from './encrypt.service';
 import { JwtStrategy } from './jwt.strategy';
+import { MongooseModule } from '@nestjs/mongoose';
+import {
+  ResetPassword,
+  ResetPasswordSchema,
+} from './entities/reset-password.schema';
 
 @Module({
   imports: [
@@ -16,6 +21,9 @@ import { JwtStrategy } from './jwt.strategy';
       secret: jwtConstants.secret,
       signOptions: { expiresIn: '999d' },
     }),
+    MongooseModule.forFeature([
+      { name: ResetPassword.name, schema: ResetPasswordSchema },
+    ]),
   ],
   providers: [AuthService, LocalStrategy, EncryptService, JwtStrategy],
   exports: [AuthService, EncryptService],

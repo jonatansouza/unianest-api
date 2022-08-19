@@ -57,6 +57,14 @@ export class UsersService {
       .exec();
   }
 
+  async findByIdentity(identity: string): Promise<User> {
+    return this.userModel
+      .findOne({
+        identity,
+      })
+      .exec();
+  }
+
   async createAllowed(
     createUserDto: CreateAllowedUserDto,
   ): Promise<AllowedUser> {
@@ -74,9 +82,22 @@ export class UsersService {
 
     const created = new this.userModel();
     created.name = 'Admin';
+    created.identity = 'admin@unianest.com';
     created.email = 'admin@unianest.com';
     created.password = await this.encryptService.hash('UniAn3st@');
     created.roles = [Role.User, Role.Admin];
     return created.save();
+  }
+
+  async updatePassword(_id: string, cleanPassword: string) {
+    const password = await this.encryptService.hash(cleanPassword);
+    return this.userModel
+      .findOneAndUpdate(
+        { _id },
+        {
+          password,
+        },
+      )
+      .exec();
   }
 }
