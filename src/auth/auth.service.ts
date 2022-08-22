@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { MailService } from 'src/mail/mail.service';
 import { UsersService } from 'src/users/users.service';
 import { EncryptService } from './encrypt.service';
 import {
@@ -17,6 +18,7 @@ export class AuthService {
     private usersService: UsersService,
     private jwtService: JwtService,
     private encryptService: EncryptService,
+    private mailService: MailService,
   ) {}
 
   async validateUser(identity: string, pass: string): Promise<any> {
@@ -53,6 +55,7 @@ export class AuthService {
     const token = this.generateNumericToken();
     const rp = new this.resetPasswordModel({ jwt, token, email: user.email });
     await rp.save();
+    await this.mailService.sendRecoveryPasswordToken(user, token);
     const email = this.maskEmail(user.email);
     return { email };
   }
@@ -87,6 +90,6 @@ export class AuthService {
 
   generateNumericToken() {
     const date = new Date().getTime().toString();
-    return date.slice(date.length - 6, date.length);
+    return date.slice(date.length - 4, date.length);
   }
 }

@@ -12,10 +12,12 @@ import {
   ResetPassword,
   ResetPasswordSchema,
 } from './entities/reset-password.schema';
+import { MailModule } from 'src/mail/mail.,module';
 
 @Module({
   imports: [
     UsersModule,
+    MailModule,
     PassportModule,
     JwtModule.register({
       secret: jwtConstants.secret,
