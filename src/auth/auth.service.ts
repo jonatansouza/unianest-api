@@ -33,7 +33,7 @@ export class AuthService {
   }
 
   async login(user: any) {
-    const payload = { username: user.username, sub: user.userId };
+    const payload = { username: user._doc.identity, sub: user._doc._id };
     return {
       accessToken: this.jwtService.sign(payload),
     };
@@ -60,12 +60,7 @@ export class AuthService {
     return { email };
   }
 
-  async changePasswordByToken(token, password) {
-    if (!password)
-      return Promise.reject({
-        message: 'Senha inválida',
-      });
-
+  async validateTokenAndGetUser(token) {
     const passModel = await this.resetPasswordModel
       .findOne({
         token,
@@ -78,7 +73,16 @@ export class AuthService {
 
     const user = await this.usersService.findByEmail(passModel.email);
     await passModel.delete();
-    return this.usersService.updatePassword(user.id, password);
+    return user;
+  }
+
+  async changePassword(userId, password) {
+    if (!password)
+      return Promise.reject({
+        message: 'Senha inválida',
+      });
+
+    return this.usersService.updatePassword(userId, password);
   }
 
   maskEmail(email = '') {

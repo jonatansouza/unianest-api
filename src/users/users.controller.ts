@@ -5,9 +5,7 @@ import {
   HttpException,
   HttpStatus,
   Post,
-  UseGuards,
 } from '@nestjs/common';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { CreateUserDto } from './create-user.dto';
 import { CreateAllowedUserDto } from './create-allowed-user.dto';
 import { UsersService } from './users.service';
@@ -24,21 +22,6 @@ export class UsersController {
   @Get('allowed')
   async findAllowedUser() {
     return this.userService.findAllAllowed();
-  }
-
-  @Post()
-  async create(@Body() createUserDto: CreateUserDto) {
-    try {
-      await this.userService.create(createUserDto);
-    } catch (error) {
-      throw new HttpException(
-        {
-          status: HttpStatus.FORBIDDEN,
-          error,
-        },
-        HttpStatus.FORBIDDEN,
-      );
-    }
   }
 
   @Get()

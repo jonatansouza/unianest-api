@@ -6,9 +6,13 @@ import {
   UseGuards,
   HttpException,
   HttpStatus,
+  Body,
+  HttpCode,
 } from '@nestjs/common';
 import { AuthService } from './auth/auth.service';
+import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { LocalAuthGuard } from './auth/local-auth.guard';
+import { CreateUserDto } from './users/create-user.dto';
 import { UsersService } from './users/users.service';
 
 @Controller()
@@ -44,14 +48,11 @@ export class AppController {
     }
   }
 
-  @Post('auth/password')
-  async password(@Request() { body }) {
+  @Post('auth/token')
+  async token(@Request() { body }) {
     try {
-      const { token, password } = body;
-      const user = await this.authService.changePasswordByToken(
-        token,
-        password,
-      );
+      const { token } = body;
+      const user = await this.authService.validateTokenAndGetUser(token);
       return this.authService.login(user);
     } catch (error) {
       throw new HttpException(
@@ -60,6 +61,43 @@ export class AppController {
           error,
         },
         HttpStatus.BAD_REQUEST,
+      );
+    }
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(204)
+  @Post('auth/password')
+  async password(@Request() req) {
+    try {
+      const { password } = req.body;
+      const user = await this.authService.changePassword(
+        req.user.userId,
+        password,
+      );
+      return user;
+    } catch (error) {
+      throw new HttpException(
+        {
+          status: HttpStatus.BAD_REQUEST,
+          error,
+        },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+  }
+
+  @Post('auth/register')
+  async register(@Body() createUserDto: CreateUserDto) {
+    try {
+      await this.userService.create(createUserDto);
+    } catch (error) {
+      throw new HttpException(
+        {
+          status: HttpStatus.FORBIDDEN,
+          error,
+        },
+        HttpStatus.FORBIDDEN,
       );
     }
   }
