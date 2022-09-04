@@ -33,7 +33,11 @@ export class AuthService {
   }
 
   async login(user: any) {
-    const payload = { username: user._doc.identity, sub: user._doc._id };
+    const payload = {
+      username: user._doc.identity,
+      sub: user._doc._id,
+      roles: user._doc.roles,
+    };
     return {
       accessToken: this.jwtService.sign(payload),
     };

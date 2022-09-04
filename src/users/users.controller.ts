@@ -1,30 +1,30 @@
-import {
-  Body,
-  Controller,
-  Get,
-  HttpException,
-  HttpStatus,
-  Post,
-} from '@nestjs/common';
-import { CreateUserDto } from './create-user.dto';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { CreateAllowedUserDto } from './create-allowed-user.dto';
 import { UsersService } from './users.service';
+import { Roles } from 'src/auth/role.decorator';
+import { Role } from 'src/auth/role.enum';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/roles.guard';
 
+@UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('users')
 export class UsersController {
   constructor(private userService: UsersService) {}
 
   @Post('allowed')
+  @Roles(Role.Admin)
   async addAllowedUser(@Body() createAllowedUserDto: CreateAllowedUserDto) {
     this.userService.createAllowed(createAllowedUserDto);
   }
 
   @Get('allowed')
+  @Roles(Role.Admin)
   async findAllowedUser() {
     return this.userService.findAllAllowed();
   }
 
   @Get()
+  @Roles(Role.Admin)
   async findAll() {
     return this.userService.findAll();
   }
