@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { CreateAllowedUserDto } from './create-allowed-user.dto';
 import { UsersService } from './users.service';
 import { Roles } from 'src/auth/role.decorator';
@@ -27,5 +27,19 @@ export class UsersController {
   @Roles(Role.Admin)
   async findAll() {
     return this.userService.findAll();
+  }
+
+  @Get('profile')
+  @Roles(Role.User)
+  async profile(@Req() req) {
+    const { username } = req.user;
+    const { identity, email, name } = await this.userService.findByIdentity(
+      username,
+    );
+    return {
+      identity,
+      email,
+      name,
+    };
   }
 }
