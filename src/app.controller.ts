@@ -24,6 +24,13 @@ export class AppController {
     this.userService.createAdmins();
   }
 
+  @Get('/')
+  async welcome() {
+    return {
+      api: 'unianest',
+    };
+  }
+
   @UseGuards(LocalAuthGuard)
   @Post('auth/login')
   async login(@Request() req) {
