@@ -65,6 +65,10 @@ export class UsersService {
       .exec();
   }
 
+  async findById(id: string): Promise<User> {
+    return this.userModel.findById(id).exec();
+  }
+
   async createAllowed(
     createUserDto: CreateAllowedUserDto,
   ): Promise<AllowedUser> {

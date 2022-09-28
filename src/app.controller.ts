@@ -77,10 +77,11 @@ export class AppController {
   @Post('auth/password')
   async password(@Request() req) {
     try {
-      const { password } = req.body;
+      const { password, currentPassword } = req.body;
       const user = await this.authService.changePassword(
         req.user.userId,
         password,
+        currentPassword,
       );
       return user;
     } catch (error) {

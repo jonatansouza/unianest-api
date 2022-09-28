@@ -80,10 +80,21 @@ export class AuthService {
     return user;
   }
 
-  async changePassword(userId, password) {
+  async changePassword(userId, password, currentPassword) {
     if (!password)
       return Promise.reject({
         message: 'Senha inválida',
+      });
+
+    const user = await this.usersService.findById(userId);
+    const isMatch = await this.encryptService.compare(
+      currentPassword,
+      user.password,
+    );
+    if (!isMatch)
+      return Promise.reject({
+        header: 'Senha atual incorreta',
+        message: 'tente novamente por favor.',
       });
 
     return this.usersService.updatePassword(userId, password);
