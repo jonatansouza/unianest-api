@@ -95,6 +95,28 @@ export class AppController {
     }
   }
 
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(204)
+  @Post('auth/passwordFromToken')
+  async passwordFromToken(@Request() req) {
+    try {
+      const { password } = req.body;
+      const user = await this.authService.changePasswordFromToken(
+        req.user.userId,
+        password,
+      );
+      return user;
+    } catch (error) {
+      throw new HttpException(
+        {
+          status: HttpStatus.BAD_REQUEST,
+          error,
+        },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+  }
+
   @Post('auth/register')
   async register(@Body() createUserDto: CreateUserDto) {
     try {

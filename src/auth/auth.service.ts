@@ -47,7 +47,7 @@ export class AuthService {
     const user = await this.usersService.findByIdentity(identity);
     if (!user)
       return Promise.reject({
-        message: 'CRM / COREN não encontrado',
+        message: 'CRM / COREN / ENF não encontrado',
       });
 
     const payload = {
@@ -95,6 +95,15 @@ export class AuthService {
       return Promise.reject({
         header: 'Senha atual incorreta',
         message: 'tente novamente por favor.',
+      });
+
+    return this.usersService.updatePassword(userId, password);
+  }
+
+  async changePasswordFromToken(userId, password) {
+    if (!password)
+      return Promise.reject({
+        message: 'Senha inválida',
       });
 
     return this.usersService.updatePassword(userId, password);
