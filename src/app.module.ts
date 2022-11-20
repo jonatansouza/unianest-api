@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UsersController } from './users/users.controller';
 import { AuthModule } from './auth/auth.module';
-import { UsersModule } from './users/users.module';
-import { MongooseModule } from '@nestjs/mongoose';
 import { DATABASE_CONNECTION } from './database.credentials';
+import { PatientsController } from './patients/patients.controller';
+import { PatientsModule } from './patients/patients.module';
+import { UsersController } from './users/users.controller';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -15,8 +17,9 @@ import { DATABASE_CONNECTION } from './database.credentials';
     }),
     AuthModule,
     UsersModule,
+    PatientsModule,
   ],
-  controllers: [AppController, UsersController],
+  controllers: [AppController, UsersController, PatientsController],
   providers: [AppService],
 })
 export class AppModule {}

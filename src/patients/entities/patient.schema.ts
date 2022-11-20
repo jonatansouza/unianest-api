@@ -3,7 +3,9 @@ import { Document } from 'mongoose';
 export type PatientDocument = Patient & Document;
 @Schema()
 export class Patient extends Document {
-  @Prop()
+  @Prop({
+    required: true,
+  })
   name: string;
 
   @Prop({
@@ -16,7 +18,10 @@ export class Patient extends Document {
   birthdate: string;
 
   @Prop()
-  height: string;
+  height: number;
+
+  @Prop()
+  weight: number;
 
   @Prop()
   asa: string;
@@ -33,13 +38,17 @@ export class Patient extends Document {
   @Prop()
   comorbidities: string;
 
-  @Prop()
+  @Prop({
+    required: true,
+  })
   surgeryName: string;
 
   @Prop()
   anesthesiaName: string;
 
-  @Prop()
+  @Prop({
+    required: true,
+  })
   surgeon: string;
 
   @Prop()
