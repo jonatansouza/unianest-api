@@ -7,7 +7,7 @@ import { UsersService } from 'src/users/users.service';
 import { EncryptService } from './encrypt.service';
 import {
   ResetPassword,
-  ResetPasswordDocument,
+  ResetPasswordDocument
 } from './entities/reset-password.schema';
 
 @Injectable()
@@ -34,7 +34,7 @@ export class AuthService {
 
   async login(user: any) {
     const payload = {
-      username: user._doc.identity,
+      username: user._doc.identity.toUpperCase(),
       sub: user._doc._id,
       roles: user._doc.roles,
     };

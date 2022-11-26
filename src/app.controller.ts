@@ -1,13 +1,13 @@
 import {
+  Body,
   Controller,
   Get,
-  Request,
-  Post,
-  UseGuards,
+  HttpCode,
   HttpException,
   HttpStatus,
-  Body,
-  HttpCode,
+  Post,
+  Request,
+  UseGuards
 } from '@nestjs/common';
 import { AuthService } from './auth/auth.service';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
@@ -33,8 +33,8 @@ export class AppController {
 
   @UseGuards(LocalAuthGuard)
   @Post('auth/login')
-  async login(@Request() req) {
-    return this.authService.login(req.user);
+  async login(@Request() { user }) {
+    return this.authService.login(user);
   }
 
   @Post('auth/reset')

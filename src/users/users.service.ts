@@ -6,7 +6,7 @@ import { Role } from 'src/auth/role.enum';
 import { CreateAllowedUserDto } from './create-allowed-user.dto';
 import {
   AllowedUser,
-  AllowedUserDocument,
+  AllowedUserDocument
 } from './entities/allowed-user.schema';
 import { User, UserDocument } from './entities/user.schema';
 
@@ -22,6 +22,7 @@ export class UsersService {
 
   async create(createUserDto: CreateAllowedUserDto): Promise<User> {
     const existing = await this.findByEmail(createUserDto.email);
+    createUserDto.identity = createUserDto.identity.toUpperCase();
     if (existing) {
       return Promise.reject({
         message: 'Usuário ja existe',
@@ -31,7 +32,7 @@ export class UsersService {
     if (
       !allowed.some(
         (e) =>
-          e.identity == createUserDto.identity &&
+          e.identity.toUpperCase() == createUserDto.identity &&
           e.email == createUserDto.email,
       )
     ) {
@@ -60,7 +61,7 @@ export class UsersService {
   async findByIdentity(identity: string): Promise<User> {
     return this.userModel
       .findOne({
-        identity,
+        identity: identity.toUpperCase(),
       })
       .exec();
   }
@@ -72,6 +73,7 @@ export class UsersService {
   async createAllowed(
     createUserDto: CreateAllowedUserDto,
   ): Promise<AllowedUser> {
+    createUserDto.identity = createUserDto.identity.toUpperCase();
     const created = new this.allowedUserModel(createUserDto);
     return created.save();
   }
@@ -81,13 +83,13 @@ export class UsersService {
   }
 
   async createAdmins() {
-    const existing = await this.findByEmail('admin@unianest.com');
+    const existing = await this.findByEmail('owner.unianest@gmail.com');
     if (existing) return;
 
     const created = new this.userModel();
-    created.name = 'Admin';
-    created.identity = 'admin@unianest.com';
-    created.email = 'admin@unianest.com';
+    created.name = 'Admin Unianest';
+    created.identity = 'CRM123456';
+    created.email = 'owner.unianest@gmail.com';
     created.password = await this.encryptService.hash('UniAn3st@');
     created.roles = [Role.User, Role.Admin];
     return created.save();
