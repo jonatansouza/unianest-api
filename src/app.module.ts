@@ -6,6 +6,8 @@ import { AuthModule } from './auth/auth.module';
 import { DATABASE_CONNECTION } from './database.credentials';
 import { PatientsController } from './patients/patients.controller';
 import { PatientsModule } from './patients/patients.module';
+import { AldreteController } from './rpa/aldrete.controller';
+import { RpaModule } from './rpa/rpa.module';
 import { UsersController } from './users/users.controller';
 import { UsersModule } from './users/users.module';
 
@@ -18,8 +20,14 @@ import { UsersModule } from './users/users.module';
     AuthModule,
     UsersModule,
     PatientsModule,
+    RpaModule,
   ],
-  controllers: [AppController, UsersController, PatientsController],
+  controllers: [
+    AppController,
+    UsersController,
+    PatientsController,
+    AldreteController,
+  ],
   providers: [AppService],
 })
 export class AppModule {}
