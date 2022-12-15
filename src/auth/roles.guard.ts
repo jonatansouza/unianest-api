@@ -1,6 +1,5 @@
-import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { User } from 'src/users/user.interface';
 import { ROLES_KEY } from './role.decorator';
 import { Role } from './role.enum';
 

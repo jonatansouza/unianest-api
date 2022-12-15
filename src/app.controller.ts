@@ -12,6 +12,7 @@ import {
 import { AuthService } from './auth/auth.service';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { LocalAuthGuard } from './auth/local-auth.guard';
+import { GeneralService } from './general/general.service';
 import { AldreteService } from './rpa/aldrete.service';
 import { CreateUserDto } from './users/create-user.dto';
 import { UsersService } from './users/users.service';
@@ -22,9 +23,11 @@ export class AppController {
     private authService: AuthService,
     private userService: UsersService,
     private aldreteService: AldreteService,
+    private generalService: GeneralService,
   ) {
     this.userService.createAdmins();
     this.aldreteService.createBaseAldrete();
+    this.generalService.createOptions();
   }
 
   @Get('/')

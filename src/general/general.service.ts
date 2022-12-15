@@ -1,0 +1,61 @@
+import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { Bromage, BromageDocument } from './entities/bromage.schema';
+import { Position, PositionDocument } from './entities/position.schema';
+import { YesOrNot, YesOrNotDocument } from './entities/yes-or-not.schema';
+import { GENERAL_OPTIONS } from './general.constants';
+
+@Injectable()
+export class GeneralService {
+  constructor(
+    @InjectModel(YesOrNot.name)
+    private readonly yesOrNot: Model<YesOrNotDocument>,
+    @InjectModel(Bromage.name)
+    private readonly bromage: Model<BromageDocument>,
+    @InjectModel(Position.name)
+    private readonly position: Model<PositionDocument>,
+  ) {}
+
+  createOptions() {
+    this.createBromages();
+    this.createYesOrNots();
+    this.createPositions();
+  }
+
+  async findYesOrNot(): Promise<YesOrNot[]> {
+    return this.yesOrNot.find({}).exec();
+  }
+
+  async createYesOrNots() {
+    if (await this.yesOrNot.count()) {
+      return;
+    }
+    const p = GENERAL_OPTIONS.yesOrNot.map((e) => new this.yesOrNot(e));
+    return Promise.all(p.map((e) => e.save())).catch();
+  }
+
+  async findPositions(): Promise<Position[]> {
+    return this.position.find({}).exec();
+  }
+
+  async createPositions() {
+    if (await this.position.count()) {
+      return;
+    }
+    const p = GENERAL_OPTIONS.positions.map((e) => new this.position(e));
+    return Promise.all(p.map((e) => e.save())).catch();
+  }
+
+  async findBromages(): Promise<Bromage[]> {
+    return this.bromage.find({}).exec();
+  }
+
+  async createBromages() {
+    if (await this.bromage.count()) {
+      return;
+    }
+    const p = GENERAL_OPTIONS.bromage.map((e) => new this.bromage(e));
+    return Promise.all(p.map((e) => e.save())).catch();
+  }
+}

@@ -25,7 +25,10 @@ export class AldreteService {
   }
 
   async createBaseAldrete() {
+    if (await this.aldreteModel.count()) {
+      return;
+    }
     const p = ALDRETES.map((e) => new this.aldreteModel(e));
-    return Promise.all(p.map((e) => e.save()));
+    return Promise.all(p.map((e) => e.save())).catch();
   }
 }
