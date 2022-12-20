@@ -2,13 +2,13 @@ export const GENERAL_OPTIONS = {
   yesOrNot: [
     {
       label: 'Sim',
-      value: 0,
+      value: 1,
       order: 1,
     },
     {
       label: 'Não',
-      value: 1,
-      order: 1,
+      value: 0,
+      order: 2,
     },
   ],
   positions: [
@@ -20,22 +20,22 @@ export const GENERAL_OPTIONS = {
     {
       label: 'Decúbito livre',
       value: 4,
-      order: 1,
+      order: 2,
     },
     {
       label: 'Cabeceira elevada',
       value: 2,
-      order: 1,
+      order: 3,
     },
     {
       label: 'Outros',
       value: 5,
-      order: 1,
+      order: 4,
     },
     {
       label: 'Pernas elevadas',
       value: 3,
-      order: 1,
+      order: 5,
     },
   ],
   bromage: [
@@ -47,22 +47,22 @@ export const GENERAL_OPTIONS = {
     {
       label: 'I',
       value: 2,
-      order: 1,
+      order: 3,
     },
     {
       label: 'II',
       value: 3,
-      order: 1,
+      order: 5,
     },
     {
       label: 'III',
       value: 4,
-      order: 1,
+      order: 2,
     },
     {
       label: 'IV',
       value: 5,
-      order: 1,
+      order: 4,
     },
   ],
 };

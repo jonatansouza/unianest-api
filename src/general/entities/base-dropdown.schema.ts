@@ -11,6 +11,7 @@ export class BaseDropdown extends Document {
     required: true,
     unique: true,
   })
+  value: number;
   @Prop({
     required: false,
     isRequired: false,
