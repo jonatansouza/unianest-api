@@ -12,8 +12,8 @@ import {
 import { AuthService } from './auth/auth.service';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { LocalAuthGuard } from './auth/local-auth.guard';
+import { AldreteService } from './general/aldrete.service';
 import { GeneralService } from './general/general.service';
-import { AldreteService } from './rpa/aldrete.service';
 import { CreateUserDto } from './users/create-user.dto';
 import { UsersService } from './users/users.service';
 

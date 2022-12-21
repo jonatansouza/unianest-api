@@ -7,4 +7,5 @@ export class CreateCategoryDto {
   category: string;
   label: string;
   value: number;
+  _id: string;
 }

@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import mongoose, { Document } from 'mongoose';
+import { Rpa } from './rpa.schema';
 export type PatientDocument = Patient & Document;
 @Schema()
 export class Patient extends Document {
@@ -56,6 +57,11 @@ export class Patient extends Document {
 
   @Prop()
   surgeryDuration: number;
+
+  @Prop({
+    type: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Rpa' }],
+  })
+  rpas: Rpa[];
 }
 
 export const PatientSchema = SchemaFactory.createForClass(Patient);

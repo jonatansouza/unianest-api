@@ -1,5 +1,10 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AldreteService } from './aldrete.service';
+import {
+  AldreteScale,
+  AldreteScaleSchema
+} from './entities/aldrete-scale.schema';
 import { Bromage, BromageSchema } from './entities/bromage.schema';
 import { Position, PositionSchema } from './entities/position.schema';
 import { YesOrNot, YesOrNotSchema } from './entities/yes-or-not.schema';
@@ -11,9 +16,10 @@ import { GeneralService } from './general.service';
       { name: YesOrNot.name, schema: YesOrNotSchema },
       { name: Position.name, schema: PositionSchema },
       { name: Bromage.name, schema: BromageSchema },
+      { name: AldreteScale.name, schema: AldreteScaleSchema },
     ]),
   ],
-  providers: [GeneralService],
-  exports: [GeneralService],
+  providers: [GeneralService, AldreteService],
+  exports: [GeneralService, AldreteService],
 })
 export class GeneralUnianestModule {}

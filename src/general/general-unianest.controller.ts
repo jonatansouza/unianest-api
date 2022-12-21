@@ -1,9 +1,13 @@
 import { Controller, Get } from '@nestjs/common';
+import { AldreteService } from './aldrete.service';
 import { GeneralService } from './general.service';
 
 @Controller('general')
 export class GeneralUnianestController {
-  constructor(public generalService: GeneralService) {}
+  constructor(
+    public generalService: GeneralService,
+    public aldreteService: AldreteService,
+  ) {}
 
   @Get('dropdowns')
   async dropdowns() {
@@ -29,5 +33,9 @@ export class GeneralUnianestController {
   @Get('bromages')
   async getBromage() {
     return this.generalService.findBromages();
+  }
+  @Get('aldrete')
+  async aldrete() {
+    return this.aldreteService.findAll();
   }
 }
