@@ -3,6 +3,12 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { EncryptService } from 'src/auth/encrypt.service';
 import { Role } from 'src/auth/role.enum';
+import {
+  ALLOWED_USERS_DOCTORS,
+  ALLOWED_USERS_ENF,
+  ALLOWED_USERS_RESIDENTS,
+  ALLOWED_USERS_TEC
+} from './allowed-users.constants';
 import { CreateAllowedUserDto } from './create-allowed-user.dto';
 import {
   AllowedUser,
@@ -80,6 +86,28 @@ export class UsersService {
 
   async findAllAllowed(): Promise<AllowedUser[]> {
     return this.allowedUserModel.find().exec();
+  }
+
+  async createAllAllowedUsers() {
+    const users = [
+      ...ALLOWED_USERS_DOCTORS,
+      ...ALLOWED_USERS_ENF,
+      ...ALLOWED_USERS_RESIDENTS,
+      ...ALLOWED_USERS_TEC,
+    ];
+    const all = await this.findAllAllowed();
+    for (const user of users) {
+      if (
+        !!all.find(
+          (e) =>
+            e.identity.toLocaleLowerCase() ===
+            user.identity.toLocaleLowerCase(),
+        )
+      ) {
+        continue;
+      }
+      await this.createAllowed(user);
+    }
   }
 
   async createAdmins() {

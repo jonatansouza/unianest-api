@@ -1,6 +1,6 @@
 export class CreateAllowedUserDto {
   name: string;
   email: string;
-  password: string;
+  password?: string;
   identity: string;
 }

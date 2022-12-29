@@ -46,7 +46,7 @@ export class UsersController {
   @Get('anesthetists')
   @Roles(Role.User)
   async getAnesthetists() {
-    const allUsers = await this.userService.findAll();
+    const allUsers = await this.userService.findAllAllowed();
     return allUsers
       .filter((e) => e.identity.toLowerCase().includes('crm'))
       .map(({ name, identity, _id, email }) => ({

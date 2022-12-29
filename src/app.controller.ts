@@ -26,6 +26,7 @@ export class AppController {
     private generalService: GeneralService,
   ) {
     this.userService.createAdmins();
+    this.userService.createAllAllowedUsers();
     this.aldreteService.createBaseAldrete();
     this.generalService.createOptions();
   }

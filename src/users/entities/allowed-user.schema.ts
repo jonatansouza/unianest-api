@@ -7,13 +7,19 @@ export class AllowedUser extends Document {
   @Prop()
   name: string;
 
-  @Prop()
+  @Prop({
+    required: true,
+    unique: true,
+  })
   email: string;
 
   @Prop()
   password: string;
 
-  @Prop()
+  @Prop({
+    required: true,
+    unique: true,
+  })
   identity: string;
 }
 
