@@ -70,4 +70,31 @@ export class PatientsService {
     );
     return await this.findById(id);
   }
+
+  async updateHasAlert(id, hasAlert) {
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return ErrorControllerHelper.createWithMessage(
+        'Identificador inválido para paciente',
+      );
+    }
+    const patient = await this.findById(id);
+    if (!patient) {
+      return ErrorControllerHelper.createWithMessage(
+        'Não existe paciente com este identificador',
+      );
+    }
+    if (patient.hasAlert === hasAlert) {
+      return ErrorControllerHelper.createWithMessage(
+        'Não há nada para atualizar',
+      );
+    }
+    patient.hasAlert = hasAlert;
+    await this.patientModel.updateOne(
+      {
+        _id: patient._id,
+      },
+      patient,
+    );
+    return await this.findById(id);
+  }
 }

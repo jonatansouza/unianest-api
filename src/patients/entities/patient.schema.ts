@@ -58,6 +58,9 @@ export class Patient extends Document {
   @Prop()
   surgeryDuration: number;
 
+  @Prop()
+  hasAlert: boolean;
+
   @Prop({
     type: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Rpa' }],
   })

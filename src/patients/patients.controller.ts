@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Put,
+  UseGuards
+} from '@nestjs/common';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { Roles } from 'src/auth/role.decorator';
 import { Role } from 'src/auth/role.enum';
@@ -43,5 +51,14 @@ export class PatientsController {
   @Roles(Role.User)
   async byId(@Param('id') id: string) {
     return this.patientService.findById(id);
+  }
+
+  @Put(':id')
+  @Roles(Role.User)
+  async updateHasAlert(
+    @Param('id') id: string,
+    @Body() payload: { hasAlert: boolean },
+  ) {
+    return this.patientService.updateHasAlert(id, payload?.hasAlert);
   }
 }
