@@ -6,6 +6,7 @@ import {
   AldreteScaleSchema
 } from './entities/aldrete-scale.schema';
 import { Bromage, BromageSchema } from './entities/bromage.schema';
+import { DischargeOpt, DischargeOptSchema } from './entities/dischargeOpt';
 import { Position, PositionSchema } from './entities/position.schema';
 import { YesOrNot, YesOrNotSchema } from './entities/yes-or-not.schema';
 import { GeneralService } from './general.service';
@@ -17,6 +18,7 @@ import { GeneralService } from './general.service';
       { name: Position.name, schema: PositionSchema },
       { name: Bromage.name, schema: BromageSchema },
       { name: AldreteScale.name, schema: AldreteScaleSchema },
+      { name: DischargeOpt.name, schema: DischargeOptSchema },
     ]),
   ],
   providers: [GeneralService, AldreteService],

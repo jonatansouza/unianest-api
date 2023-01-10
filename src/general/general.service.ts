@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Bromage, BromageDocument } from './entities/bromage.schema';
+import { DischargeOpt, DischargeOptDocument } from './entities/dischargeOpt';
 import { Position, PositionDocument } from './entities/position.schema';
 import { YesOrNot, YesOrNotDocument } from './entities/yes-or-not.schema';
 import { GENERAL_OPTIONS } from './general.constants';
@@ -15,12 +16,15 @@ export class GeneralService {
     private readonly bromage: Model<BromageDocument>,
     @InjectModel(Position.name)
     private readonly position: Model<PositionDocument>,
+    @InjectModel(DischargeOpt.name)
+    private readonly discharge: Model<DischargeOptDocument>,
   ) {}
 
   createOptions() {
     this.createBromages();
     this.createYesOrNots();
     this.createPositions();
+    this.createDischarges();
   }
 
   async findYesOrNot(): Promise<YesOrNot[]> {
@@ -56,6 +60,18 @@ export class GeneralService {
       return;
     }
     const p = GENERAL_OPTIONS.bromage.map((e) => new this.bromage(e));
+    return Promise.all(p.map((e) => e.save())).catch();
+  }
+
+  async findDischarges(): Promise<DischargeOpt[]> {
+    return this.discharge.find({}).exec();
+  }
+
+  async createDischarges() {
+    if (await this.discharge.count()) {
+      return;
+    }
+    const p = GENERAL_OPTIONS.discharges.map((e) => new this.discharge(e));
     return Promise.all(p.map((e) => e.save())).catch();
   }
 }

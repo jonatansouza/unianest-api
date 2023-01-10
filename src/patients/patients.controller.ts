@@ -12,6 +12,7 @@ import { Roles } from 'src/auth/role.decorator';
 import { Role } from 'src/auth/role.enum';
 import { RolesGuard } from 'src/auth/roles.guard';
 import { ErrorControllerHelper } from 'src/utils/error-controller.helper';
+import { DischargeDto } from './discharge.dto';
 import { PatientDto } from './patients.dto';
 import { PatientsService } from './patients.service';
 import { RpaDto } from './rpa.dto';
@@ -45,6 +46,15 @@ export class PatientsController {
   @Roles(Role.User)
   async createRpa(@Param('id') id: string, @Body() rpaDto: RpaDto) {
     return this.patientService.AddRpa(id, rpaDto);
+  }
+
+  @Post(':id/discharge')
+  @Roles(Role.User)
+  async createDischarge(
+    @Param('id') id: string,
+    @Body() dischargeDto: DischargeDto,
+  ) {
+    return this.patientService.AddDischarge(id, dischargeDto);
   }
 
   @Get(':id')

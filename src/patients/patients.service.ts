@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import mongoose, { Model } from 'mongoose';
 import { ErrorControllerHelper } from 'src/utils/error-controller.helper';
+import { DischargeDto } from './discharge.dto';
+import { Discharge, DischargeDocument } from './entities/discharge.schema';
 import { Patient, PatientDocument } from './entities/patient.schema';
 import { Rpa, RpaDocument } from './entities/rpa.schema';
 import { PatientDto } from './patients.dto';
@@ -14,6 +16,8 @@ export class PatientsService {
     private readonly patientModel: Model<PatientDocument>,
     @InjectModel(Rpa.name)
     private readonly rpaModel: Model<RpaDocument>,
+    @InjectModel(Discharge.name)
+    private readonly dischargeModel: Model<DischargeDocument>,
   ) {}
 
   async findAll(): Promise<Patient[]> {
@@ -29,7 +33,11 @@ export class PatientsService {
   }
 
   async findById(id: string): Promise<Patient> {
-    return this.patientModel.findById(id).populate('rpas').exec();
+    return this.patientModel
+      .findById(id)
+      .populate('rpas')
+      .populate('discharge')
+      .exec();
   }
 
   async findByEnroll(enroll: string): Promise<Patient> {
@@ -59,9 +67,33 @@ export class PatientsService {
     }
 
     const rpa = new this.rpaModel(rpaDto);
-    console.log(rpa);
     await rpa.save();
     patient.rpas.push(rpa);
+    await this.patientModel.updateOne(
+      {
+        _id: patient._id,
+      },
+      patient,
+    );
+    return await this.findById(id);
+  }
+
+  async AddDischarge(id: string, dischargeDto: DischargeDto) {
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return ErrorControllerHelper.createWithMessage(
+        'Identificador inválido para paciente',
+      );
+    }
+    const patient = await this.findById(id);
+    if (!patient) {
+      return ErrorControllerHelper.createWithMessage(
+        'Não existe paciente com este identificador',
+      );
+    }
+
+    const discharge = new this.dischargeModel(dischargeDto);
+    await discharge.save();
+    patient.discharge = discharge;
     await this.patientModel.updateOne(
       {
         _id: patient._id,

@@ -77,4 +77,42 @@ export const GENERAL_OPTIONS = {
       _id: '63a11691b5bfd3d44d1d46d9',
     },
   ],
+  discharges: [
+    {
+      label: 'Quarto',
+      value: 1,
+      order: 1,
+      _id: '63bdbb5c1bbf1769280f2202',
+    },
+    {
+      label: 'Casa (Alta hospitalar)',
+      value: 2,
+      order: 2,
+      _id: '63bdbb5c1bbf1769280f2203',
+    },
+    {
+      label: 'UTI',
+      value: 3,
+      order: 3,
+      _id: '63bdbb5c1bbf1769280f2204',
+    },
+    {
+      label: 'Ambulatórios',
+      value: 4,
+      order: 4,
+      _id: '63bdbb5c1bbf1769280f2205',
+    },
+    {
+      label: 'Reoperação',
+      value: 5,
+      order: 5,
+      _id: '63bdbb5c1bbf1769280f2206',
+    },
+    {
+      label: 'Óbito',
+      value: 6,
+      order: 6,
+      _id: '63bdbb5c1bbf1769280f2207',
+    },
+  ],
 };
