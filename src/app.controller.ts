@@ -5,6 +5,7 @@ import {
   HttpCode,
   HttpException,
   HttpStatus,
+  Param,
   Post,
   Request,
   UseGuards
@@ -14,6 +15,8 @@ import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { LocalAuthGuard } from './auth/local-auth.guard';
 import { AldreteService } from './general/aldrete.service';
 import { GeneralService } from './general/general.service';
+import { PatientsService } from './patients/patients.service';
+import { PdfUnianestService } from './pdf/pdf.service';
 import { CreateUserDto } from './users/create-user.dto';
 import { UsersService } from './users/users.service';
 
@@ -24,6 +27,8 @@ export class AppController {
     private userService: UsersService,
     private aldreteService: AldreteService,
     private generalService: GeneralService,
+    private patientService: PatientsService,
+    private pdfUnianestService: PdfUnianestService,
   ) {
     this.userService.createAdmins();
     this.userService.createAllAllowedUsers();
@@ -137,5 +142,12 @@ export class AppController {
         HttpStatus.FORBIDDEN,
       );
     }
+  }
+
+  @Post('reports/:id')
+  async report(@Param('id') id) {
+    const patient = await this.patientService.findById(id);
+    await this.pdfUnianestService.generatePdf(patient);
+    return patient;
   }
 }

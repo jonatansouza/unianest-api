@@ -8,6 +8,7 @@ import { GeneralUnianestController } from './general/general-unianest.controller
 import { GeneralUnianestModule } from './general/general-unianest.module';
 import { PatientsController } from './patients/patients.controller';
 import { PatientsModule } from './patients/patients.module';
+import { PdfUnianestService } from './pdf/pdf.service';
 import { UsersController } from './users/users.controller';
 import { UsersModule } from './users/users.module';
 
@@ -28,6 +29,6 @@ import { UsersModule } from './users/users.module';
     PatientsController,
     GeneralUnianestController,
   ],
-  providers: [AppService],
+  providers: [AppService, PdfUnianestService],
 })
 export class AppModule {}
