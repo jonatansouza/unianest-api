@@ -25,7 +25,7 @@ export class PatientsController {
   @Get()
   @Roles(Role.User)
   async findAll() {
-    return this.patientService.findAll();
+    return this.patientService.findAllSortedByDate();
   }
 
   @Post()

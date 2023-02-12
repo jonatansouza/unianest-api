@@ -24,6 +24,15 @@ export class PatientsService {
     return this.patientModel.find().exec();
   }
 
+  async findAllSortedByDate(): Promise<Patient[]> {
+    const patients = await this.findAll();
+    patients.sort((a, b) => {
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+
+    return patients;
+  }
+
   async findByName(name: string): Promise<Patient> {
     return this.patientModel
       .findOne({

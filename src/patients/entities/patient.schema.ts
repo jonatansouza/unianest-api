@@ -3,7 +3,9 @@ import mongoose, { Document } from 'mongoose';
 import { Discharge } from './discharge.schema';
 import { Rpa } from './rpa.schema';
 export type PatientDocument = Patient & Document;
-@Schema()
+@Schema({
+  timestamps: true,
+})
 export class Patient extends Document {
   @Prop({
     required: true,
@@ -68,6 +70,12 @@ export class Patient extends Document {
   rpas: Rpa[];
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'Discharge' })
   discharge: Discharge;
+
+  @Prop()
+  createdAt?: Date;
+
+  @Prop()
+  updatedAt?: Date;
 }
 
 export const PatientSchema = SchemaFactory.createForClass(Patient);
