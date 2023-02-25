@@ -46,4 +46,9 @@ export class GeneralUnianestController {
   async aldrete() {
     return this.aldreteService.findAll();
   }
+
+  @Get('cids')
+  async cids() {
+    return this.generalService.findCids();
+  }
 }

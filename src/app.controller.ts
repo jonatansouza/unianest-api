@@ -34,6 +34,7 @@ export class AppController {
     this.userService.createAllAllowedUsers();
     this.aldreteService.createBaseAldrete();
     this.generalService.createOptions();
+    this.generalService.createCids();
   }
 
   @Get('/')

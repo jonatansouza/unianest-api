@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { CID_LIST } from './cids';
 import { Bromage, BromageDocument } from './entities/bromage.schema';
+import { Cid, CidDocument } from './entities/cid.schema';
 import { DischargeOpt, DischargeOptDocument } from './entities/dischargeOpt';
 import { Position, PositionDocument } from './entities/position.schema';
 import { YesOrNot, YesOrNotDocument } from './entities/yes-or-not.schema';
 import { GENERAL_OPTIONS } from './general.constants';
-
 @Injectable()
 export class GeneralService {
   constructor(
@@ -18,6 +19,8 @@ export class GeneralService {
     private readonly position: Model<PositionDocument>,
     @InjectModel(DischargeOpt.name)
     private readonly discharge: Model<DischargeOptDocument>,
+    @InjectModel(Cid.name)
+    private readonly cid: Model<CidDocument>,
   ) {}
 
   createOptions() {
@@ -73,5 +76,17 @@ export class GeneralService {
     }
     const p = GENERAL_OPTIONS.discharges.map((e) => new this.discharge(e));
     return Promise.all(p.map((e) => e.save())).catch();
+  }
+
+  async createCids() {
+    if (await this.cid.count()) {
+      return;
+    }
+    const p = CID_LIST.map((e) => new this.cid(e));
+    return Promise.all(p.map((e) => e.save())).catch(console.log);
+  }
+
+  async findCids(): Promise<Cid[]> {
+    return this.cid.find({}).exec();
   }
 }
