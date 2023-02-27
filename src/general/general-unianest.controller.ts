@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { AldreteService } from './aldrete.service';
 import { GeneralService } from './general.service';
 
@@ -47,8 +47,8 @@ export class GeneralUnianestController {
     return this.aldreteService.findAll();
   }
 
-  @Get('cids')
-  async cids() {
-    return this.generalService.findCids();
+  @Get('cids/:search')
+  async cids(@Param('search') search) {
+    return this.generalService.findCids(search);
   }
 }

@@ -86,7 +86,25 @@ export class GeneralService {
     return Promise.all(p.map((e) => e.save())).catch(console.log);
   }
 
-  async findCids(): Promise<Cid[]> {
-    return this.cid.find({}).exec();
+  async findCids(search: string): Promise<Cid[]> {
+    if (!search?.trim()) {
+      return Promise.resolve([]);
+    }
+
+    const $regex = search.trim();
+    const $options = '-i';
+    return this.cid
+      .find({
+        $or: [
+          {
+            code: { $regex, $options },
+          },
+          {
+            label: { $regex, $options },
+          },
+        ],
+      })
+      .limit(20)
+      .exec();
   }
 }
