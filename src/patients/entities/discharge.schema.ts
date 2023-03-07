@@ -4,7 +4,9 @@ import { DischargeOpt } from 'src/general/entities/dischargeOpt';
 
 export type DischargeDocument = Discharge & Document;
 
-@Schema()
+@Schema({
+  timestamps: true,
+})
 export class Discharge extends Document {
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'DischargeOpt' })
   reason: DischargeOpt;
@@ -32,5 +34,9 @@ export class Discharge extends Document {
   earlyAmbulationReason: string;
   @Prop()
   saveOnPdf: boolean;
+  @Prop()
+  createdAt?: Date;
+  @Prop()
+  updatedAt?: Date;
 }
 export const DischargeSchema = SchemaFactory.createForClass(Discharge);

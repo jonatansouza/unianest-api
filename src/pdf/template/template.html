@@ -4,8 +4,147 @@
     <meta charset="utf-8" />
     <title>{{patient.name}}</title>
   </head>
+  <style>
+    h1 {
+      font-size: 24px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    #container {
+      padding: 12px;
+      border: 2px solid black;
+    }
+    .section {
+      border-bottom: 1px solid black;
+    }
+    .section-container {
+      display: flex;
+      display: -webkit-flex;
+      margin-left: 24px;
+      gap: 36px;
+    }
+    .p-left {
+      padding-left: 24px;
+    }
+    .section-item {
+      display: flex;
+      display: -webkit-flex;
+      flex-direction: column;
+    }
+    .section-label {
+      font-size: 12px;
+      color: #0071ec;
+      padding: 0;
+      margin: 0;
+    }
+    .bottom {
+      margin-top: 48px;
+      display: flex;
+      display: -webkit-flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .f-center {
+      display: -webkit-box; 
+      -webkit-box-pack: center; 
+      display: -webkit-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .small {
+      font-size: 12px;
+    }
+  </style>
   <body>
-    <p>Nome: {{patient.name}}</p>
-    <p>Prontuário: {{patient.enroll}}</p>
+    <h1>Documento de Alta hospitalar</h1>
+    <div id="container">
+      <div class="section">
+        <h2>Dados da internação</h2>
+        <div class="section-container">
+          <div class="section-item">
+            <p class="section-label">Data de admissão</p>
+            <p>{{patient.createdAt}}</p>
+          </div>
+          <div class="section-item">
+            <p class="section-label">Matrícula</p>
+            <p>{{patient.enroll}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Dados do paciente</h2>
+        <div class="p-left section-item">
+          <p class="section-label">Nome completo</p>
+          <p>{{patient.name}}</p>
+        </div>
+        <div class="section-container">
+          <div class="section-item">
+            <p class="section-label">Alergias</p>
+            <p>{{patient.allergies}}</p>
+          </div>
+          <div class="section-item">
+            <p class="section-label">Idade</p>
+            <p>{{patient.birthdate}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Dados da cirurgia</h2>
+        <div class="section-container">
+          <div class="section-item">
+            <p class="section-label">Cirurgia</p>
+            <p>{{patient.surgeryName}}</p>
+          </div>
+          <div class="section-item">
+            <p class="section-label">Cirurgião responsável</p>
+            <p>{{patient.surgeon}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Alta hospitalar</h2>
+        <div class="section-container">
+          <div class="section-item">
+            <p class="section-label">Prescrições</p>
+            <p>{{patient.discharge?.prescription}}</p>
+          </div>
+          <div class="section-item">
+            <p class="section-label">Observações / Orientações</p>
+            <p>{{patient.discharge?.observations}}</p>
+          </div>
+        </div>
+        <div class="section-container">
+          <div class="section-item">
+            <p class="section-label">Retorno das medicações regulares</p>
+            <p>{{patient.discharge?.returnOfMedications}}</p>
+          </div>
+          <div class="section-item">
+            <p class="section-label">Data de alta</p>
+            <p>{{patient.discharge?.createdAt}}</p>
+          </div>
+          <div class="section-item">
+            <p class="section-label">Data de revisão</p>
+            <p>{{patient.discharge?.revisionDate}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="small">
+          <div>Rio de Janeiro.</div>
+          <div>{{currentDate}}</div>
+        </div>
+        <div class="f-center">
+          <div>_____________________________________________________</div>
+          <div class="small">Médico responsável</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="small" style="text-align: center;">
+        Rua Mariz e Barros, 775 Maracanã CEP: 20.270 001 Tel.: (21) 2264 5844 Rio de Janeiro - RJ
+      </p>
+    </div>
   </body>
 </html>

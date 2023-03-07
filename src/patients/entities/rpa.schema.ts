@@ -6,7 +6,9 @@ import { Position } from 'src/general/entities/position.schema';
 
 export type RpaDocument = Rpa & Document;
 
-@Schema()
+@Schema({
+  timestamps: true,
+})
 export class Rpa extends Document {
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'Position' })
   position: Position;
@@ -63,5 +65,11 @@ export class Rpa extends Document {
     default: Date.now,
   })
   timestamp: Date;
+
+  @Prop()
+  createdAt?: Date;
+
+  @Prop()
+  updatedAt?: Date;
 }
 export const RpaSchema = SchemaFactory.createForClass(Rpa);
