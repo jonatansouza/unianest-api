@@ -35,6 +35,8 @@ export class Discharge extends Document {
   @Prop()
   saveOnPdf: boolean;
   @Prop()
+  revisionDate?: Date;
+  @Prop()
   createdAt?: Date;
   @Prop()
   updatedAt?: Date;

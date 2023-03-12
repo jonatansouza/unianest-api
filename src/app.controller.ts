@@ -149,7 +149,8 @@ export class AppController {
     }
   }
 
-  @Post('reports/:id')
+  @UseGuards(JwtAuthGuard)
+  @Get('reports/:id')
   @Header('Content-Type', 'application/pdf')
   @Header('Content-Disposition', 'attachment; filename="relatorio.pdf"')
   async report(@Param('id') id) {
