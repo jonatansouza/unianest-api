@@ -69,8 +69,8 @@ export class PdfUnianestService {
     const document = {
       html,
       data: this.prepareDataForGeneratePdf(patient),
-      path: './output.pdf',
-      type: 'Stream',
+      path: `./output${patient.enroll}.pdf`,
+      type: '',
     };
 
     return pdf.create(document, options);

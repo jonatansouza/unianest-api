@@ -8,9 +8,7 @@ import {
   HttpStatus,
   Param,
   Post,
-  Request,
-  StreamableFile,
-  UseGuards
+  Request, StreamableFile, UseGuards
 } from '@nestjs/common';
 import { createReadStream } from 'fs';
 import { join } from 'path';
