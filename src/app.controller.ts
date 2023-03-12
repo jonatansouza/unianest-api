@@ -12,6 +12,8 @@ import {
   StreamableFile,
   UseGuards
 } from '@nestjs/common';
+import { createReadStream } from 'fs';
+import { join } from 'path';
 import { AuthService } from './auth/auth.service';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { LocalAuthGuard } from './auth/local-auth.guard';
@@ -151,8 +153,7 @@ export class AppController {
   @Header('Content-Type', 'application/pdf')
   @Header('Content-Disposition', 'attachment; filename="relatorio.pdf"')
   async report(@Param('id') id) {
-    const patient = await this.patientService.findById(id);
-    const result = await this.pdfUnianestService.generatePdf(patient);
-    return new StreamableFile(result);
+    const file = createReadStream(join(process.cwd(), 'package.json'));
+    return new StreamableFile(file);
   }
 }
