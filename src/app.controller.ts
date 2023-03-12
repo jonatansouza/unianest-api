@@ -149,7 +149,6 @@ export class AppController {
     }
   }
 
-  @UseGuards(JwtAuthGuard)
   @Get('reports/:id')
   @Header('Content-Type', 'application/pdf')
   @Header('Content-Disposition', 'attachment; filename="relatorio.pdf"')
