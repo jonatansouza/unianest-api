@@ -1,16 +1,10 @@
 import {
   Body,
   Controller,
-  Get,
-  Header,
-  HttpCode,
+  Get, HttpCode,
   HttpException,
-  HttpStatus,
-  Param,
-  Post,
-  Request,
-  Res,
-  UseGuards
+  HttpStatus, Post,
+  Request, UseGuards
 } from '@nestjs/common';
 import { AuthService } from './auth/auth.service';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
@@ -145,13 +139,5 @@ export class AppController {
         HttpStatus.FORBIDDEN,
       );
     }
-  }
-
-  @Get('reports/:id')
-  @Header('Content-Type', 'application/pdf')
-  @Header('Content-Disposition', 'attachment; filename="relatorio.pdf"')
-  async report(@Param('id') id, @Res() res) {
-    const patient = await this.patientService.findById(id);
-    this.pdfUnianestService.generatePdf(patient, res);
   }
 }
