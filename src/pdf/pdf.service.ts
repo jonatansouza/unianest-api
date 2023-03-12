@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import * as fs from 'fs';
+import * as handlerbars from 'handlebars';
+import * as pdf from 'html-pdf';
 import { DateTime } from 'luxon';
 import { join } from 'path';
-import * as pdf from 'pdf-creator-node';
 import { Patient } from '../patients/entities/patient.schema';
 
 @Injectable()
@@ -58,25 +59,27 @@ export class PdfUnianestService {
     };
   }
 
-  async generatePdf(patient: Patient) {
+  async generatePdf(patient: Patient, response) {
     process.stdout.on('error', function (err) {
       if (err.code == 'EPIPE') {
         process.exit(0);
       }
     });
     const filePath = join(__dirname, 'template', 'template.html');
-    const html = fs.readFileSync(filePath, 'utf8');
+    const file = fs.readFileSync(filePath, 'utf8');
     const options = {
       format: 'A4',
       orientation: 'portrait',
       border: '5mm',
     };
     const document = {
-      html,
+      html: file,
       data: this.prepareDataForGeneratePdf(patient),
       type: 'stream',
     };
-
-    return await pdf.create(document, options);
+    const html = handlerbars.compile(document.html)(document.data);
+    return pdf.create(html, options).toStream((err, stream) => {
+      stream.pipe(response);
+    });
   }
 }
