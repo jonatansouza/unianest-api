@@ -59,8 +59,9 @@ export class PdfUnianestService {
   }
 
   generatePdf(patient: Patient) {
-    const path = join(__dirname, 'template', 'template.html');
-    const html = fs.readFileSync(path, 'utf8');
+    const filePath = join(__dirname, 'template', 'template.html');
+    const path = join(__dirname, 'template', `output-${patient._id}.pdf`);
+    const html = fs.readFileSync(filePath, 'utf8');
     const options = {
       format: 'A4',
       orientation: 'portrait',
@@ -69,7 +70,8 @@ export class PdfUnianestService {
     const document = {
       html,
       data: this.prepareDataForGeneratePdf(patient),
-      type: 'stream',
+      path,
+      type: '',
     };
 
     return pdf.create(document, options);
