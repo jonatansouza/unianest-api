@@ -59,6 +59,11 @@ export class PdfUnianestService {
   }
 
   async generatePdf(patient: Patient) {
+    process.stdout.on('error', function (err) {
+      if (err.code == 'EPIPE') {
+        process.exit(0);
+      }
+    });
     const filePath = join(__dirname, 'template', 'template.html');
     const html = fs.readFileSync(filePath, 'utf8');
     const options = {
