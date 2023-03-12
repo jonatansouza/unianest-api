@@ -153,6 +153,11 @@ export class AppController {
   async report(@Param('id') id) {
     const patient = await this.patientService.findById(id);
     const result = await this.pdfUnianestService.generatePdf(patient);
+    process.stdout.on('error', function (err) {
+      if (err.code == 'EPIPE') {
+        process.exit(0);
+      }
+    });
     return new StreamableFile(result);
   }
 }
