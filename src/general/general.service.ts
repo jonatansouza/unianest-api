@@ -6,6 +6,7 @@ import { Bromage, BromageDocument } from './entities/bromage.schema';
 import { Cid, CidDocument } from './entities/cid.schema';
 import { DischargeOpt, DischargeOptDocument } from './entities/dischargeOpt';
 import { Position, PositionDocument } from './entities/position.schema';
+import { Surgeon, SurgeonDocument } from './entities/surgeon';
 import { YesOrNot, YesOrNotDocument } from './entities/yes-or-not.schema';
 import { GENERAL_OPTIONS } from './general.constants';
 @Injectable()
@@ -19,6 +20,8 @@ export class GeneralService {
     private readonly position: Model<PositionDocument>,
     @InjectModel(DischargeOpt.name)
     private readonly discharge: Model<DischargeOptDocument>,
+    @InjectModel(Surgeon.name)
+    private readonly surgeon: Model<SurgeonDocument>,
     @InjectModel(Cid.name)
     private readonly cid: Model<CidDocument>,
   ) {}
@@ -28,6 +31,7 @@ export class GeneralService {
     this.createYesOrNots();
     this.createPositions();
     this.createDischarges();
+    this.createSurgeons();
   }
 
   async findYesOrNot(): Promise<YesOrNot[]> {
@@ -75,6 +79,18 @@ export class GeneralService {
       return;
     }
     const p = GENERAL_OPTIONS.discharges.map((e) => new this.discharge(e));
+    return Promise.all(p.map((e) => e.save())).catch();
+  }
+
+  async findSurgeons(): Promise<Surgeon[]> {
+    return this.surgeon.find({}).exec();
+  }
+
+  async createSurgeons() {
+    if (await this.surgeon.count()) {
+      return;
+    }
+    const p = GENERAL_OPTIONS.surgeons.map((e) => new this.surgeon(e));
     return Promise.all(p.map((e) => e.save())).catch();
   }
 

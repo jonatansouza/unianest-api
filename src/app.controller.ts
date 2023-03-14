@@ -1,10 +1,13 @@
 import {
   Body,
   Controller,
-  Get, HttpCode,
+  Get,
+  HttpCode,
   HttpException,
-  HttpStatus, Post,
-  Request, UseGuards
+  HttpStatus,
+  Post,
+  Request,
+  UseGuards
 } from '@nestjs/common';
 import { AuthService } from './auth/auth.service';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';

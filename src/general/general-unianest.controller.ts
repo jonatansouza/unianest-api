@@ -15,13 +15,15 @@ export class GeneralUnianestController {
     const bromages = await this.generalService.findBromages();
     const positions = await this.generalService.findPositions();
     const dischargeOpts = await this.generalService.findDischarges();
+    const surgeons = await this.generalService.findSurgeons();
     return {
       yesOrNots,
       bromages,
       positions,
       dischargeOpts,
+      surgeons,
     };
-  }
+  }  
   @Get('yesornot')
   async getYesOrNot() {
     return this.generalService.findYesOrNot();
@@ -45,6 +47,11 @@ export class GeneralUnianestController {
   @Get('aldrete')
   async aldrete() {
     return this.aldreteService.findAll();
+  }
+
+  @Get('surgeons')
+  async surgeons() {
+    return this.generalService.findSurgeons();
   }
 
   @Get('cids/:search')

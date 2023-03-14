@@ -9,6 +9,7 @@ import { Bromage, BromageSchema } from './entities/bromage.schema';
 import { Cid, CidSchema } from './entities/cid.schema';
 import { DischargeOpt, DischargeOptSchema } from './entities/dischargeOpt';
 import { Position, PositionSchema } from './entities/position.schema';
+import { Surgeon, SurgeonSchema } from './entities/surgeon';
 import { YesOrNot, YesOrNotSchema } from './entities/yes-or-not.schema';
 import { GeneralService } from './general.service';
 
@@ -20,6 +21,7 @@ import { GeneralService } from './general.service';
       { name: Bromage.name, schema: BromageSchema },
       { name: AldreteScale.name, schema: AldreteScaleSchema },
       { name: DischargeOpt.name, schema: DischargeOptSchema },
+      { name: Surgeon.name, schema: SurgeonSchema },
       { name: Cid.name, schema: CidSchema },
     ]),
   ],
