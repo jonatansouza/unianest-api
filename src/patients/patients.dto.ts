@@ -1,4 +1,5 @@
 import { IsNotEmpty } from 'class-validator';
+import { BaseDropdown } from './rpa.dto';
 
 export class PatientDto {
   @IsNotEmpty({
@@ -28,7 +29,7 @@ export class PatientDto {
   @IsNotEmpty({
     message: 'O nome do cirurgião não pode ser vazio',
   })
-  surgeon: string;
+  surgeon: BaseDropdown;
   anesthetist: string;
   surgeryDuration: number;
 }

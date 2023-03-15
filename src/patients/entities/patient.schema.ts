@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { Document } from 'mongoose';
 import { Cid } from 'src/general/entities/cid.schema';
+import { Surgeon } from 'src/general/entities/surgeon';
 import { Discharge } from './discharge.schema';
 import { Rpa } from './rpa.schema';
 export type PatientDocument = Patient & Document;
@@ -51,10 +52,8 @@ export class Patient extends Document {
   @Prop()
   anesthesiaName: string;
 
-  @Prop({
-    required: true,
-  })
-  surgeon: string;
+  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'Surgeon' })
+  surgeon: Surgeon;
 
   @Prop()
   anesthetist: string;
