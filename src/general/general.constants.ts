@@ -85,7 +85,7 @@ export const GENERAL_OPTIONS = {
       _id: '63bdbb5c1bbf1769280f2202',
     },
     {
-      label: 'Casa (Alta hospitalar)',
+      label: 'Residência',
       value: 2,
       order: 2,
       _id: '63bdbb5c1bbf1769280f2203',
