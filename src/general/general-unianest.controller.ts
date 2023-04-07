@@ -1,4 +1,5 @@
 import { Controller, Get, Param } from '@nestjs/common';
+import mongoose from 'mongoose';
 import { AldreteService } from './aldrete.service';
 import { GeneralService } from './general.service';
 
@@ -23,7 +24,7 @@ export class GeneralUnianestController {
       dischargeOpts,
       surgeons,
     };
-  }  
+  }
   @Get('yesornot')
   async getYesOrNot() {
     return this.generalService.findYesOrNot();
@@ -56,6 +57,8 @@ export class GeneralUnianestController {
 
   @Get('cids/:search')
   async cids(@Param('search') search) {
-    return this.generalService.findCids(search);
+    return mongoose.Types.ObjectId.isValid(search)
+      ? this.generalService.findCidById(search)
+      : this.generalService.findCids(search);
   }
 }

@@ -123,4 +123,17 @@ export class GeneralService {
       .limit(20)
       .exec();
   }
+
+  async findCidById(search: string): Promise<Cid[]> {
+    if (!search?.trim()) {
+      return Promise.resolve([]);
+    }
+
+    const id = search.trim();
+    return this.cid
+      .find({
+        _id: id,
+      })
+      .exec();
+  }
 }
