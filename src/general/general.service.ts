@@ -108,7 +108,7 @@ export class GeneralService {
     }
 
     const $regex = search.trim();
-    const $options = '-i';
+    const $options = 'i';
     return this.cid
       .find({
         $or: [

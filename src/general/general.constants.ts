@@ -776,5 +776,11 @@ export const GENERAL_OPTIONS = {
       order: 1,
       _id: '643020c05965a175456d2647',
     },
+    {
+      label: 'Pedro Eder Portari',
+      value: 111,
+      order: 1,
+      _id: '643abc6aa01092ec1dc9f38f',
+    },
   ],
 };
